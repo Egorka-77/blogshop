@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catppuccin Store</title>
+    <link rel="stylesheet" href="/bublic/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>☕ Catppuccin Store</h1>
+            <div class="auth-section">
+                <div id="user-info" class="hidden">
+                    <span id="user-name"></span>
+                    <button onclick="logout()">Выйти</button>
+                </div>
+                <div id="auth-buttons">
+                    <button onclick="showModal('login')">Войти</button>
+                    <button onclick="showModal('register')">Регистрация</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav">
+            <button onclick="showSection('products')">Товары</button>
+            <button onclick="showSection('cart')">Корзина</button>
+            <button onclick="showSection('orders')">Мои заказы</button>
+            <button id="admin-btn" class="hidden" onclick="showSection('admin')">Админка</button>
+        </nav>
+
+        <main class="main">
+            <!-- Секция товаров -->
+            <section id="products-section" class="section">
+                <h2>Каталог товаров</h2>
+                <div id="products-grid" class="products-grid"></div>
+            </section>
+
+            <!-- Секция корзины -->
+            <section id="cart-section" class="section hidden">
+                <h2>Корзина</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <h3>Итого: <span id="cart-total">0</span> руб.</h3>
+                    <button onclick="checkout()" id="checkout-btn">Оформить заказ</button>
+                </div>
+            </section>
+
+            <!-- Секция заказов -->
+            <section id="orders-section" class="section hidden">
+                <h2>Мои заказы</h2>
+                <div id="orders-list"></div>
+            </section>
+
+            <!-- Админ панель -->
+            <section id="admin-section" class="section hidden">
+                <h2>Административная панель</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Общая выручка</h3>
+                        <p id="total-revenue">0 руб.</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Всего заказов</h3>
+                        <p id="total-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Пользователей</h3>
+                        <p id="total-users">0</p>
+                    </div>
+                </div>
+                
+                <div class="admin-tabs">
+                    <button onclick="showAdminTab('orders')">Заказы</button>
+                    <button onclick="showAdminTab('users')">Пользователи</button>
+                </div>
+                
+                <div id="admin-orders" class="admin-tab">
+                    <h3>Все заказы</h3>
+                    <div id="admin-orders-list"></div>
+                </div>
+                
+                <div id="admin-users" class="admin-tab hidden">
+                    <h3>Пользователи</h3>
+                    <div id="admin-users-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="modals">
+        <!-- Модалка входа -->
+        <div id="login-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Вход</h2>
+                <form onsubmit="login(event)">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                </form>
+                <button onclick="hideModals()">Отмена</button>
+            </div>
+        </div>
+
+        <!-- Модалка регистрации -->
+        <div id="register-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Регистрация</h2>
+                <form onsubmit="register(event)">
+                    <input type="text" placeholder="Имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Пароль" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <button type="submit">Зарегистрироваться</button>
+                </form>
+                <button onclick="hideModals()">Отмена</button>
+            </div>
+        </div>
+
+        <!-- Модалка оформления заказа -->
+        <div id="checkout-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Оформление заказа</h2>
+                <form onsubmit="placeOrder(event)">
+                    <input type="text" placeholder="ФИО" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="text" placeholder="Адрес" required>
+                    <input type="text" placeholder="Почтовый индекс" required pattern="[0-9]{6}">
+                    <input type="text" placeholder="Отделение/почтомат" required>
+                    <button type="submit">Подтвердить заказ</button>
+                </form>
+                <button onclick="hideModals()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/bublic/app.js"></script>
+</body>
+</html>
